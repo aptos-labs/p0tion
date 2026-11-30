@@ -5,6 +5,9 @@ on:
   push:
     branches: [main, staging, dev]
 
+permissions:
+  contents: read
+
 jobs:
   start-runner:
     name: Start self-hosted EC2 runner

@@ -5,6 +5,9 @@ on:
     branches:
       - staging
 
+permissions:
+  contents: read
+
 jobs:
   npm-publish-staging:
     runs-on: ubuntu-22.04

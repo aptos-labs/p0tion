@@ -4,6 +4,9 @@ on:
   push:
     tags: ["*"]
 
+permissions:
+  contents: read
+
 jobs:
   npm-publish:
     runs-on: ubuntu-22.04
