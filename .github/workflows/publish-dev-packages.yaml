@@ -5,6 +5,9 @@ on:
     branches:
       - dev
 
+permissions:
+  contents: read
+
 jobs:
   npm-publish-dev:
     runs-on: ubuntu-22.04
