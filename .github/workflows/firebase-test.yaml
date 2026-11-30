@@ -26,8 +26,9 @@ jobs:
     runs-on: ubuntu-22.04
     environment: ${{ inputs.environment }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
+          persist-credentials: false
           ref: ${{ inputs.github_ref }}
 
       - name: Install npm packages and write env
@@ -38,7 +39,7 @@ jobs:
 
       - name: write Firebase service account key
         id: create-json
-        uses: jsdaniell/create-json@v1.2.1
+        uses: jsdaniell/create-json@fdfecd89045206ad25dd185f4252b35d33e1b68b # v1.2.1
         with:
           name: "serviceAccountKey.json"
           json: ${{ secrets.SERVICE_ACCOUNT_KEY }}
@@ -51,7 +52,7 @@ jobs:
           NODE_OPTIONS: "--max_old_space_size=4096"
 
       - name: Coveralls
-        uses: coverallsapp/github-action@master
+        uses: coverallsapp/github-action@09b709cf6a16e30b0808ba050c7a6e8a5ef13f8d # master
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path-to-lcov: ./coverage/lcov.info

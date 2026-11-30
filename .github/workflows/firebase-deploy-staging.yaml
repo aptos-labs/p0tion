@@ -26,12 +26,13 @@ jobs:
     runs-on: ubuntu-22.04
     environment: ${{ inputs.environment }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
+          persist-credentials: false
           ref: ${{ inputs.branch }}
 
       - name: Use Node.js 16
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@3235b876344d2a9aa001b8d1453c930bba69e610 # v3
         with:
           node-version: 16
           registry-url: "https://registry.npmjs.org"
@@ -66,7 +67,7 @@ jobs:
         run: sudo sed -i '54 s/^/#/' /usr/lib/ssl/openssl.cnf
 
       - name: Deploy to Firebase
-        uses: w9jds/firebase-action@master
+        uses: w9jds/firebase-action@e01972352bce28ca4658ce13d6abefd26053a4e2 # master
         with:
           args: deploy --only functions --project ${{ inputs.firebase_project }}
         env:
